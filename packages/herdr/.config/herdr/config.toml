@@ -4,7 +4,7 @@ onboarding = false
 
 [theme]
 # Follow each host terminal's palette (Kanagawa here, Omarchy on Omarchy).
-name = "tokyo-night"
+name = "terminal"
 
 auto_switch = false
 [theme.custom]
@@ -240,4 +240,4 @@ rows = [
 ]
 
 [ui.toast]
-delivery = "herdr"
+delivery = "system"
