@@ -275,3 +275,6 @@ filters = [ "workspace", "directory", "global", "host", "session" ]
 enabled = true
 width = "80%"
 height = "60%"
+
+[ai]
+enabled = true
