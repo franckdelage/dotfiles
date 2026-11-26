@@ -22,7 +22,7 @@ repo:
 defaults:
   preview:
     open: true
-    width: 70
+    width: 100
   prsLimit: 20
   prApproveComment: LGTM
   issuesLimit: 20
