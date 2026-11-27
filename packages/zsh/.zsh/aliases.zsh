@@ -15,6 +15,10 @@ if (( $+commands[herdr] )); then
   alias h='herdr'
 fi
 
+if (( $+commands[yazi] )); then
+  alias y='yazi'
+fi
+
 if (( $+commands[copilot] )); then
   alias c='GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0= copilot'
 fi
