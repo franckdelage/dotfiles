@@ -3,21 +3,33 @@ local is_linux = vim.uv.os_uname().sysname == "Linux"
 return {
   "milanglacier/minuet-ai.nvim",
   enabled = is_linux,
-  event = "InsertEnter",
+  event = { "FileType", "InsertEnter" },
+  cmd = "Minuet",
   config = function()
-    if not vim.env.OPENROUTER_API_KEY or vim.env.OPENROUTER_API_KEY == "" then
-      vim.notify(
-        "OPENROUTER_API_KEY is missing. Add it to ~/.zshrc.local and restart Neovim.",
-        vim.log.levels.WARN
-      )
-      return
-    end
+    local defaults = require("minuet.config")
+    local request_timeout = 2.5
+
+    local mistral_preset = {
+      provider = "openai_fim_compatible",
+      context_window = 512,
+      n_completions = 1,
+    }
 
     require("minuet").setup {
-      provider = "openai_compatible",
-      request_timeout = 2.5,
-      throttle = 1500,
-      debounce = 600,
+      provider = mistral_preset.provider,
+      context_window = mistral_preset.context_window,
+      n_completions = mistral_preset.n_completions,
+      request_timeout = request_timeout,
+      throttle = 750,
+      debounce = 250,
+      presets = {
+        openrouter = {
+          provider = "openai_compatible",
+          context_window = defaults.context_window,
+          n_completions = defaults.n_completions,
+        },
+        codestral_mistral = mistral_preset,
+      },
       provider_options = {
         openai_compatible = {
           api_key = "OPENROUTER_API_KEY",
@@ -28,10 +40,27 @@ return {
             max_tokens = 56,
             top_p = 0.9,
             provider = {
-              sort = "throughput",
+              sort = "latency",
             },
             reasoning_effort = "none",
           },
+        },
+        openai_fim_compatible = {
+          api_key = "MISTRAL_API_KEY",
+          end_point = "https://api.mistral.ai/v1/fim/completions",
+          model = "codestral-latest",
+          name = "Codestral via Mistral FIM",
+          stream = true,
+          template = defaults.default_fim_template,
+          get_text_fn = {
+            no_stream = function(response)
+              return response.choices[1].message.content
+            end,
+            stream = function(response)
+              return response.choices[1].delta.content
+            end,
+          },
+          optional = { max_tokens = 56 },
         },
       },
       virtualtext = {
@@ -44,11 +73,11 @@ return {
           "svn",
           "cvs",
         },
-        show_on_completion_menu = false,
+        show_on_completion_menu = true,
         keymap = {
           accept = "<C-h>",
           accept_line = "<M-i>",
-          accept_n_lines = "<M-w>",
+          accept_word = "<M-w>",
           prev = "<A-[>",
           next = "<A-]>",
           dismiss = "<A-e>",
