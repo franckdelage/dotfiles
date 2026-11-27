@@ -8,7 +8,11 @@ std = "luajit"
 globals = {
   "vim",      -- Neovim API
   "Snacks",   -- Snacks.nvim plugin
+  "o",
+  "hl"
 }
+
+ignore = { "631" }
 
 -- Ignore unused self warnings (common in OOP Lua)
 self = false
