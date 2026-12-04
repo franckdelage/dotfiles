@@ -21,6 +21,7 @@ local parsers = {
   "sql",
   "toml",
   "yaml",
+  "zsh",
 }
 
 return {
@@ -28,7 +29,11 @@ return {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
     lazy = false,
-    build = function() require("nvim-treesitter").install(parsers):wait(300000) end,
+    build = function()
+      local treesitter = require("nvim-treesitter")
+      assert(treesitter.install(parsers):wait(300000), "Tree-sitter parser installation failed")
+      assert(treesitter.update(parsers):wait(300000), "Tree-sitter parser update failed")
+    end,
     config = function()
       -- Parsers are installed only when the plugin is installed or updated. Normal startup
       -- only enables highlighting for available parsers.
