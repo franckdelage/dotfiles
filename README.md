@@ -31,8 +31,8 @@ has a package so machines can activate only the configurations they use.
 `dotfiles.sh` supplies the repository path and target.
 When the app config target is absent, Stow links its directory as one unit,
 so new files appear automatically. If the target exists, Stow preserves it
-and links managed files or conflict-free subdirectories. Sesh stays file-linked
-to keep the active `sesh.toml` local.
+and links managed files or conflict-free subdirectories. Sesh and OMP stay
+file-linked to keep Sesh's active `sesh.toml` and OMP's runtime state local.
 
 - Version control configurations without linking unrelated repository files
 - Activate or remove individual tools independently

@@ -1,5 +1,6 @@
 # Machine-local state and generated files are not managed configuration.
 packages/nvim/.config/nvim/scripts/__pycache__/
+packages/omp/.omp/agent/config.yml.lock
 tests/tmux/__pycache__/
 tests/tmux/*.pyc
 .zshrc.local

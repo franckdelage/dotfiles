@@ -249,6 +249,7 @@
 .oh-my-zsh-custom/plugins/zsh-syntax-highlighting	packages/zsh/.oh-my-zsh-custom/plugins/zsh-syntax-highlighting	zsh	managed
 .oh-my-zsh-custom/themes/example.zsh-theme	packages/zsh/.oh-my-zsh-custom/themes/example.zsh-theme	zsh	managed
 .oh-my-zsh-custom/themes/powerlevel10k	packages/zsh/.oh-my-zsh-custom/themes/powerlevel10k	zsh	managed
+.omp/agent/config.yml	packages/omp/.omp/agent/config.yml	omp	managed
 .pi/agent/optimizer.json	-	-	excluded-agent-state
 .pi/agent/pix.json	-	-	excluded-agent-state
 .pi/agent/settings.json	-	-	excluded-agent-state

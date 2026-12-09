@@ -15,6 +15,8 @@ mkdir -p "$REPO/packages/nvim/.config/nvim" "$REPO/packages/herdr/.config/herdr"
 mkdir -p "$REPO/packages/ghostty/.config/ghostty" "$REPO/packages/wezterm/.config/wezterm/colorshemes"
 mkdir -p "$REPO/packages/macos-karabiner/.config/karabiner" "$REPO/packages/omarchy-shell/.config/omarchy"
 mkdir -p "$REPO/packages/sesh/.config/sesh"
+mkdir -p "$REPO/packages/omp/.omp/agent"
+cp "$DOTFILES_SOURCE/packages/omp/.omp/agent/config.yml" "$REPO/packages/omp/.omp/agent/config.yml"
 mkdir -p "$REPO/packages/omarchy-hyprland/.config/hypr"
 printf 'return true\n' > "$REPO/packages/omarchy-hyprland/.config/hypr/input.lua"
 printf 'return true\n' > "$REPO/packages/omarchy-hyprland/.config/hypr/looknfeel.lua"
@@ -36,6 +38,7 @@ printf '.config/ghostty/config\tpackages/ghostty/.config/ghostty/config\tghostty
 printf '.wezterm.lua\tpackages/wezterm/.wezterm.lua\twezterm\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
 printf '.config/wezterm/colorshemes/theme.toml\tpackages/wezterm/.config/wezterm/colorshemes/theme.toml\twezterm\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
 printf '.config/sesh/sesh-linux.toml\tpackages/sesh/.config/sesh/sesh-linux.toml\tsesh\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
+printf '.omp/agent/config.yml\tpackages/omp/.omp/agent/config.yml\tomp\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
 printf '.config/sesh/sesh-macos.toml\tpackages/sesh/.config/sesh/sesh-macos.toml\tsesh\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
 printf '.config/karabiner/karabiner.json\tpackages/macos-karabiner/.config/karabiner/karabiner.json\tmacos-karabiner\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
 printf '.config/herdr/config.toml\tpackages/herdr/.config/herdr/config.toml\therdr\tmanaged\n' >> "$REPO/packages/migration-map.tsv"
@@ -69,6 +72,22 @@ HOME="$HOME_TEST" "$REPO/dotfiles.sh" unstow nvim >/dev/null
 [ -L "$HOME_TEST/.config/herdr" ]
 [ "$(<"$HOME_TEST/.config/sesh/sesh.toml")" = 'local sesh data' ]
 [ "$(<"$HOME_TEST/.zshrc.local")" = 'local zsh data' ]
+
+# OMP can leave a lock beside the source config; it must not be deployed.
+OMP_HOME="$WORK/omp home"
+mkdir "$OMP_HOME"
+touch "$REPO/packages/omp/.omp/agent/config.yml.lock"
+HOME="$OMP_HOME" "$REPO/dotfiles.sh" stow omp >/dev/null
+[ -d "$OMP_HOME/.omp" ] && [ ! -L "$OMP_HOME/.omp" ]
+[ -d "$OMP_HOME/.omp/agent" ] && [ ! -L "$OMP_HOME/.omp/agent" ]
+[ -L "$OMP_HOME/.omp/agent/config.yml" ]
+[ ! -e "$OMP_HOME/.omp/agent/config.yml.lock" ]
+OMP_CHECK="$(HOME="$OMP_HOME" "$REPO/dotfiles.sh" check)"
+[[ "$OMP_CHECK" == *"OK      omp"* ]]
+printf 'local session\n' > "$OMP_HOME/.omp/agent/history.db"
+HOME="$OMP_HOME" "$REPO/dotfiles.sh" unstow omp >/dev/null
+[ ! -L "$OMP_HOME/.omp/agent/config.yml" ]
+[ "$(<"$OMP_HOME/.omp/agent/history.db")" = 'local session' ]
 
 LOCAL_NI_HOME="$WORK/local nvim home"
 mkdir -p "$LOCAL_NI_HOME/.config/nvim"

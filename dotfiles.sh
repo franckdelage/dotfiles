@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 PACKAGE_DIR="$SCRIPT_DIR/packages"
 MAP_FILE="$PACKAGE_DIR/migration-map.tsv"
 TARGET_HOME="${HOME:?HOME must be set}"
-PACKAGES=(atuin bat gh-dash ghostty herdr herdr-nvim lazygit macos-aerospace macos-karabiner markdownlint nvim omarchy-hyprland omarchy-shell opencode ranger sesh starship tmux wezterm yazi zsh)
+PACKAGES=(atuin bat gh-dash ghostty herdr herdr-nvim lazygit macos-aerospace macos-karabiner markdownlint nvim omarchy-hyprland omarchy-shell omp opencode ranger sesh starship tmux wezterm yazi zsh)
 
 fail() { printf 'dotfiles: %s\n' "$*" >&2; exit 1; }
 contains() {
@@ -54,11 +54,15 @@ validate_package_names() {
     package_is_compatible "$package" || fail "package '$package' is incompatible with $(platform); compatibility: $(package_compatibility "$package")"
   done
 }
+package_uses_file_links() {
+  contains "$1" sesh omp
+}
 stow_package() {
   local mode="$1" target="$2" package="$3"
   local -a args
   args=("--dir=$PACKAGE_DIR" "--target=$target")
-  if [ "$package" = sesh ]; then args+=(--no-folding); fi
+  if package_uses_file_links "$package"; then args+=(--no-folding); fi
+  if [ "$package" = omp ]; then args+=('--ignore=config\.yml\.lock$'); fi
   case "$mode" in
     simulate-stow) args+=(--simulate --verbose=1) ;;
     stow) ;;
@@ -492,7 +496,7 @@ migrate() {
   done < "$packages_file"
   if [ "${#complete_packages[@]}" -gt 0 ]; then
     for package in "${complete_packages[@]}"; do
-      if [ "$package" != sesh ]; then prune_package_target_directories "$sandbox" "$package"; fi
+      if ! package_uses_file_links "$package"; then prune_package_target_directories "$sandbox" "$package"; fi
       stow_package simulate-stow "$sandbox" "$package" || fail 'migration simulation found a conflict; no active links changed'
     done
   fi
@@ -531,7 +535,7 @@ migrate() {
   remove_legacy_links "$TARGET_HOME" "$active_links"
   if [ "${#complete_packages[@]}" -gt 0 ]; then
     for package in "${complete_packages[@]}"; do
-      if [ "$package" != sesh ]; then prune_package_target_directories "$TARGET_HOME" "$package"; fi
+      if ! package_uses_file_links "$package"; then prune_package_target_directories "$TARGET_HOME" "$package"; fi
       if ! stow_package stow "$TARGET_HOME" "$package"; then
         printf 'Migration activation failed. Backup retained at %s\n' "$backup" >&2
         fail 'new links may be partial; use check and the backup journal to recover'

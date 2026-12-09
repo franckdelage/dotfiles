@@ -1,0 +1,41 @@
+modelRoles:
+  default: "github-copilot/gpt-6.2-sol:medium,openrouter/openai/gpt-6.2-sol:medium"
+  smol: "github-copilot/gpt-6-luna:low,openrouter/openai/gpt-6-luna:low"
+  task: "github-copilot/gpt-6.1-terra:medium,openrouter/openai/gpt-6.1-terra:medium"
+  advisor: "@task"
+  plan: "github-copilot/gpt-6.2-sol:high,openrouter/openai/gpt-6.2-sol:high"
+  slow: "github-copilot/gpt-6.2-astra:high,openrouter/openai/gpt-6.2-astra:high"
+symbolPreset: nerd
+composer:
+  shape: box
+  tokenRate: true
+  providerIcon: true
+theme:
+  dark: dark-tokyo-night
+update:
+  auto: false
+setupVersion: 3
+defaultThinkingLevel: medium
+bash:
+  enabled: true
+memory:
+  backend: mnemopi
+statusLine:
+  compactThinkingLevel: false
+tui:
+  textSizing: true
+  codeFrame: true
+  vimMode: true
+  vimModeDisplay: icon
+  vimYankToClipboard: true
+display:
+  shimmer: kitt
+advisor:
+  enabled: true
+compaction:
+  enabled: true
+  thresholdPercent: 65
+astGrep:
+  enabled: true
+plan:
+  autosave: true
