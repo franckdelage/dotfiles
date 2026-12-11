@@ -22,6 +22,7 @@ memory:
   backend: mnemopi
 statusLine:
   compactThinkingLevel: false
+  preset: default
 tui:
   textSizing: true
   codeFrame: true
@@ -39,3 +40,10 @@ astGrep:
   enabled: true
 plan:
   autosave: true
+mnemopi:
+  scoping: global
+dev:
+  autoqaConsent: denied
+skills:
+  customDirectories:
+    - .github/skills
