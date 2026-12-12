@@ -19,6 +19,10 @@ if (( $+commands[yazi] )); then
   alias y='yazi'
 fi
 
+if (( $+commands[omp] )); then
+  alias o='omp'
+fi
+
 if (( $+commands[copilot] )); then
   copilot() {
     GIT_CONFIG_COUNT=1 \
