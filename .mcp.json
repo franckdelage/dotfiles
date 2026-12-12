@@ -8,7 +8,7 @@
         "@angular/cli",
         "mcp"
       ],
-      "enabled": true
+      "enabled": false
     }
   }
 }

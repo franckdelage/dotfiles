@@ -1,10 +1,13 @@
 modelRoles:
-  default: "github-copilot/gpt-6.2-sol:medium,openrouter/openai/gpt-6.2-sol:medium"
-  smol: "github-copilot/gpt-6-luna:low,openrouter/openai/gpt-6-luna:low"
-  task: "github-copilot/gpt-6.1-terra:medium,openrouter/openai/gpt-6.1-terra:medium"
+  default: "github-copilot/gpt-6.2-sol:medium,openrouter/openrouter/auto:medium"
+  smol: "github-copilot/gpt-6-luna:low,openrouter/~openai/gpt-luna-latest:low"
+  task: "github-copilot/gpt-6.1-terra:medium,openrouter/~openai/gpt-terra-latest:medium"
   advisor: "@task"
-  plan: "github-copilot/gpt-6.2-sol:high,openrouter/openai/gpt-6.2-sol:high"
-  slow: "github-copilot/gpt-6.2-astra:high,openrouter/openai/gpt-6.2-astra:high"
+  plan: "github-copilot/gpt-6.2-sol:high,openrouter/~openai/gpt-sol-latest:high"
+  slow: "github-copilot/gpt-6.2-astra:high,openrouter/~openai/gpt-astra-latest:high"
+  vision: "@task"
+  commit: "@smol"
+  memory: "@task"
 symbolPreset: nerd
 composer:
   shape: box
