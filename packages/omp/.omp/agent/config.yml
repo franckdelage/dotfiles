@@ -13,6 +13,7 @@ composer:
   shape: box
   tokenRate: true
   providerIcon: true
+  predictionAlternatives: true
 theme:
   dark: dark-tokyo-night
 update:
@@ -26,14 +27,17 @@ memory:
 statusLine:
   compactThinkingLevel: false
   preset: default
+  showHookStatus: true
 tui:
   textSizing: true
   codeFrame: true
   vimMode: true
   vimModeDisplay: icon
   vimYankToClipboard: true
+  screen: inline
 display:
   shimmer: kitt
+  showTokenUsage: false
 advisor:
   enabled: true
 compaction:
@@ -52,3 +56,13 @@ skills:
     - .github/skills
 input:
   confirmExit: confirm
+hideThinkingBlock: true
+task:
+  eager: preferred
+followUpMode: all
+spelling:
+  autocomplete: ngram
+lsp:
+  diagnosticsOnEdit: true
+github:
+  enabled: true
