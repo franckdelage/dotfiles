@@ -50,3 +50,5 @@ dev:
 skills:
   customDirectories:
     - .github/skills
+input:
+  confirmExit: confirm
