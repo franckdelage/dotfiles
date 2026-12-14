@@ -1,5 +1,28 @@
 local is_linux = vim.uv.os_uname().sysname == "Linux"
 
+local function api_key_from_env(name)
+  local cached_key
+  return function()
+    local key = vim.env[name]
+    if key and key ~= "" then return key end
+    if cached_key then return cached_key end
+
+    -- GUI launchers can start Neovim without running the interactive shell.
+    local local_config = vim.fn.expand("~/.zshrc.local")
+    if vim.fn.filereadable(local_config) == 0 or vim.fn.executable("zsh") == 0 then return end
+
+    local result = vim.system({
+      "zsh", "-fc", [[source "$1" >/dev/null && print -r -- "${(P)2}"]],
+      "minuet", local_config, name,
+    }, { text = true, timeout = 1000 }):wait()
+    if result.code == 0 then
+      key = vim.trim(result.stdout or "")
+      if key ~= "" then cached_key = key end
+    end
+    return cached_key
+  end
+end
+
 return {
   "milanglacier/minuet-ai.nvim",
   enabled = is_linux,
@@ -32,7 +55,7 @@ return {
       },
       provider_options = {
         openai_compatible = {
-          api_key = "OPENROUTER_API_KEY",
+          api_key = api_key_from_env("OPENROUTER_API_KEY"),
           end_point = "https://openrouter.ai/api/v1/chat/completions",
           model = "deepseek/deepseek-v4-flash",
           name = "OpenRouter",
@@ -46,7 +69,7 @@ return {
           },
         },
         openai_fim_compatible = {
-          api_key = "MISTRAL_API_KEY",
+          api_key = api_key_from_env("MISTRAL_API_KEY"),
           end_point = "https://api.mistral.ai/v1/fim/completions",
           model = "codestral-latest",
           name = "Codestral via Mistral FIM",
