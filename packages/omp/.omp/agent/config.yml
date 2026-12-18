@@ -1,10 +1,12 @@
 modelRoles:
-  default: "github-copilot/gpt-6.2-sol:medium,openrouter/openrouter/auto:medium"
-  smol: "github-copilot/gpt-6-luna:low,openrouter/~openai/gpt-luna-latest:low"
-  task: "github-copilot/gpt-6.1-terra:medium,openrouter/~openai/gpt-terra-latest:medium"
+  default: "openrouter/@preset/or-slow:xhigh"
+  auto: "github-copilot/gpt-6.2-sol,openrouter/@preset/or-smol"
+  smol: "github-copilot/gpt-6-luna,openrouter/@preset/or-smol"
+  task: "github-copilot/gpt-6.1-terra,openrouter/@preset/or-advisor"
   advisor: "@task"
-  plan: "github-copilot/gpt-6.2-sol:high,openrouter/~openai/gpt-sol-latest:high"
-  slow: "github-copilot/gpt-6.2-astra:high,openrouter/~openai/gpt-astra-latest:high"
+  plan: "github-copilot/gpt-6.2-sol:high,openrouter/@preset/or-planner:high"
+  strong: "github-copilot/gpt-6.2-astra,openrouter/@preset/or-strong"
+  slow: "github-copilot/gpt-6.2-astra,openrouter/@preset/or-slow"
   vision: "@task"
   commit: "@smol"
   memory: "@task"
@@ -66,3 +68,7 @@ lsp:
   diagnosticsOnEdit: true
 github:
   enabled: true
+prewalk:
+  auto: escalate
+  from: "@strong"
+  autoTarget: "@initial"
